@@ -225,6 +225,10 @@ class _AddStockSheetState extends State<_AddStockSheet> {
               ),
             const SizedBox(height: 16),
             FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: ProductDetailColors.button,
+                foregroundColor: ProductDetailColors.onButton,
+              ),
               onPressed: _busy ? null : _submit,
               icon: _busy
                   ? const SizedBox(
@@ -252,7 +256,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
     final cw = _inverted ? 'mengurangi' : 'menambah';
     final ccw = _inverted ? 'menambah' : 'mengurangi';
     return Card(
-        color: ProductDetailColors.surface,
+      color: ProductDetailColors.surface,
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
@@ -267,8 +271,10 @@ class _AddStockSheetState extends State<_AddStockSheet> {
               subtitle: const Text(
                 'Putar HP seperti setir untuk mengubah jumlah. Goyang dua '
                 'kali untuk konfirmasi.',
-                style:
-                    TextStyle(color: ProductDetailColors.textSecondary, fontSize: 12.5),
+                style: TextStyle(
+                  color: ProductDetailColors.textSecondary,
+                  fontSize: 12.5,
+                ),
               ),
             ),
             if (_sensorOn)
