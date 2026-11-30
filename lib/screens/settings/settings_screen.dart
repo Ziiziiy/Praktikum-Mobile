@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/money_service.dart';
 import 'currency_settings_screen.dart';
 
@@ -13,7 +13,9 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengaturan')),
+      backgroundColor: SettingsColors.background,
+      appBar: AppBar(
+        backgroundColor: SettingsColors.appBar,title: const Text('Pengaturan')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -64,18 +66,18 @@ class _SettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: SettingsColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.border),
+        side: const BorderSide(color: SettingsColors.border),
       ),
       child: ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        leading: Icon(icon, color: AppColors.yellow),
+        leading: Icon(icon, color: SettingsColors.yellow),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text(
           subtitle,
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: const TextStyle(color: SettingsColors.textSecondary),
         ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: onTap,

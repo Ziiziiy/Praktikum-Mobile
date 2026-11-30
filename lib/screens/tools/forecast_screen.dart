@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/forecast_service.dart';
 import '../../services/sync_service.dart';
 import '../../services/time_service.dart';
@@ -67,7 +67,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
     var cover = _config.coverDays;
     final applied = await showModalBottomSheet<bool>(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: ForecastColors.surface,
       isScrollControlled: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) => SafeArea(
@@ -102,6 +102,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                 ),
                 const SizedBox(height: 8),
                 FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: ForecastColors.button, foregroundColor: ForecastColors.onButton),
                   onPressed: () => Navigator.pop(ctx, true),
                   child: const Text('Terapkan'),
                 ),
@@ -131,7 +132,9 @@ class _ForecastScreenState extends State<ForecastScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ForecastColors.background,
       appBar: AppBar(
+        backgroundColor: ForecastColors.appBar,
         title: const Text('Prediksi Stok'),
         actions: [
           IconButton(
@@ -148,7 +151,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
   Widget _body() {
     if (_loading) {
       return const Center(
-        child: CircularProgressIndicator(color: AppColors.yellow),
+        child: CircularProgressIndicator(color: ForecastColors.yellow),
       );
     }
     final r = _report;
@@ -174,8 +177,8 @@ class _ForecastScreenState extends State<ForecastScreen> {
         : r.items.where((f) => f.urgency == _filter).toList();
 
     return RefreshIndicator(
-      color: AppColors.yellow,
-      backgroundColor: AppColors.surface,
+      color: ForecastColors.yellow,
+      backgroundColor: ForecastColors.surface,
       onRefresh: () async {
         await SyncService.instance.syncAll();
         await _load();
@@ -187,17 +190,18 @@ class _ForecastScreenState extends State<ForecastScreen> {
           _summary(r),
           const SizedBox(height: 12),
           Card(
+        color: ForecastColors.surface,
             margin: EdgeInsets.zero,
             child: SwitchListTile(
               value: _demo,
               onChanged: _toggleDemo,
-              activeThumbColor: AppColors.yellow,
+              activeThumbColor: ForecastColors.yellow,
               title: const Text('Pakai data contoh'),
               subtitle: const Text(
                 'Simulasi riwayat 35 hari. Tidak disimpan dan tidak mengubah '
                 'data toko.',
                 style:
-                    TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                    TextStyle(color: ForecastColors.textSecondary, fontSize: 12.5),
               ),
             ),
           ),
@@ -223,7 +227,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
               child: Center(
                 child: Text(
                   'Tidak ada produk pada kategori ini.',
-                  style: TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: ForecastColors.textSecondary),
                 ),
               ),
             ),
@@ -255,7 +259,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
               Text(
                 label,
                 style: const TextStyle(
-                  color: AppColors.textSecondary,
+                  color: ForecastColors.textSecondary,
                   fontSize: 12.5,
                 ),
               ),
@@ -264,6 +268,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
         );
 
     return Card(
+        color: ForecastColors.surface,
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -272,9 +277,9 @@ class _ForecastScreenState extends State<ForecastScreen> {
           children: [
             Row(
               children: [
-                stat('Mendesak', r.countOf(Urgency.critical), AppColors.error),
-                stat('Segera', r.countOf(Urgency.soon), AppColors.yellow),
-                stat('Aman', r.countOf(Urgency.ok), AppColors.success),
+                stat('Mendesak', r.countOf(Urgency.critical), ForecastColors.error),
+                stat('Segera', r.countOf(Urgency.soon), ForecastColors.yellow),
+                stat('Aman', r.countOf(Urgency.ok), ForecastColors.success),
               ],
             ),
             const SizedBox(height: 12),
@@ -284,7 +289,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
               '${r.config.leadTimeDays} hari, cakupan stok '
               '${r.config.coverDays} hari.',
               style: const TextStyle(
-                color: AppColors.textSecondary,
+                color: ForecastColors.textSecondary,
                 fontSize: 12.5,
               ),
             ),
@@ -303,11 +308,11 @@ class _ForecastScreenState extends State<ForecastScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.yellow.withValues(alpha: 0.10),
+        color: ForecastColors.yellow.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.yellow.withValues(alpha: 0.4)),
+        border: Border.all(color: ForecastColors.yellow.withValues(alpha: 0.4)),
       ),
-      child: Text(text, style: const TextStyle(color: AppColors.yellow)),
+      child: Text(text, style: const TextStyle(color: ForecastColors.yellow)),
     );
   }
 
@@ -321,7 +326,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(k, style: const TextStyle(color: AppColors.textSecondary)),
+              Text(k, style: const TextStyle(color: ForecastColors.textSecondary)),
               Flexible(
                 child: Text(
                   v,
@@ -339,7 +344,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
 
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: ForecastColors.surface,
       isScrollControlled: true,
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
@@ -380,7 +385,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                 'Cara menghitung saran restock',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.yellow,
+                  color: ForecastColors.yellow,
                 ),
               ),
               const SizedBox(height: 8),
@@ -405,6 +410,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
               if (f.restockQty > 0) ...[
                 const SizedBox(height: 16),
                 FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: ForecastColors.button, foregroundColor: ForecastColors.onButton),
                   onPressed: () {
                     Navigator.pop(ctx);
                     showAddStockSheet(
@@ -458,13 +464,14 @@ class _ForecastCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = forecast;
     final (Color color, String label) = switch (f.urgency) {
-      Urgency.critical => (AppColors.error, 'Mendesak'),
-      Urgency.soon => (AppColors.yellow, 'Segera'),
-      Urgency.ok => (AppColors.success, 'Aman'),
+      Urgency.critical => (ForecastColors.error, 'Mendesak'),
+      Urgency.soon => (ForecastColors.yellow, 'Segera'),
+      Urgency.ok => (ForecastColors.success, 'Aman'),
     };
     final trend = f.trendPct;
 
     return Card(
+        color: ForecastColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -490,7 +497,7 @@ class _ForecastCard extends StatelessWidget {
                         Text(
                           '${f.product.category} · stok ${f.product.stock}',
                           style: const TextStyle(
-                            color: AppColors.textSecondary,
+                            color: ForecastColors.textSecondary,
                             fontSize: 12.5,
                           ),
                         ),
@@ -553,7 +560,7 @@ class _ForecastCard extends StatelessWidget {
                   Text(
                     'Keyakinan: ${_confidenceLabel(f.confidence)}',
                     style: const TextStyle(
-                      color: AppColors.textSecondary,
+                      color: ForecastColors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -563,7 +570,7 @@ class _ForecastCard extends StatelessWidget {
                           ? '▲ naik ${(trend * 100).round()}%'
                           : '▼ turun ${(-trend * 100).round()}%',
                       style: TextStyle(
-                        color: trend >= 0 ? AppColors.success : AppColors.error,
+                        color: trend >= 0 ? ForecastColors.success : ForecastColors.error,
                         fontSize: 12,
                       ),
                     ),
@@ -571,7 +578,7 @@ class _ForecastCard extends StatelessWidget {
                     const Text(
                       'Perputaran lambat',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: ForecastColors.textSecondary,
                         fontSize: 12,
                       ),
                     ),
@@ -592,7 +599,7 @@ class _ForecastCard extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              color: AppColors.textSecondary,
+              color: ForecastColors.textSecondary,
               fontSize: 11.5,
             ),
           ),
@@ -601,7 +608,7 @@ class _ForecastCard extends StatelessWidget {
             value,
             style: TextStyle(
               fontWeight: FontWeight.w800,
-              color: highlight ? AppColors.yellow : null,
+              color: highlight ? ForecastColors.yellow : null,
             ),
           ),
         ],
@@ -631,8 +638,8 @@ class _SparklinePainter extends CustomPainter {
     final barW = (size.width - gap * (total - 1)) / total;
     if (barW <= 0) return;
 
-    final histPaint = Paint()..color = AppColors.border;
-    final fcPaint = Paint()..color = AppColors.yellow;
+    final histPaint = Paint()..color = ForecastColors.border;
+    final fcPaint = Paint()..color = ForecastColors.yellow;
 
     for (var i = 0; i < total; i++) {
       final isForecast = i >= history.length;

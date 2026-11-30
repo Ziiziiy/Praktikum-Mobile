@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../services/api_client.dart';
 import '../services/auth_service.dart';
 import '../services/biometric_service.dart';
@@ -82,7 +82,7 @@ class _BiometricSettingTileState extends State<BiometricSettingTile> {
     return showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: ProfileColors.surface,
         title: const Text('Konfirmasi password'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -90,7 +90,7 @@ class _BiometricSettingTileState extends State<BiometricSettingTile> {
           children: [
             const Text(
               'Masukkan password akun Anda untuk mengaktifkan login biometrik.',
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: ProfileColors.textSecondary),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -128,17 +128,18 @@ class _BiometricSettingTileState extends State<BiometricSettingTile> {
     }
 
     return Card(
+        color: ProfileColors.surface,
       child: SwitchListTile(
         value: _enabled,
         onChanged: (!_loaded || !_available || _busy) ? null : _toggle,
         secondary: const Icon(
           Icons.fingerprint_rounded,
-          color: AppColors.yellow,
+          color: ProfileColors.yellow,
         ),
         title: const Text('Login biometrik'),
         subtitle: Text(
           subtitle,
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: const TextStyle(color: ProfileColors.textSecondary),
         ),
       ),
     );

@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../services/auth_service.dart';
 import '../../services/db_helper.dart';
@@ -353,10 +353,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tebak Harga ATK')),
+      backgroundColor: GameColors.background,
+      appBar: AppBar(
+        backgroundColor: GameColors.appBar,title: const Text('Tebak Harga ATK')),
       body: switch (_phase) {
         _Phase.loading => const Center(
-            child: CircularProgressIndicator(color: AppColors.yellow),
+            child: CircularProgressIndicator(color: GameColors.yellow),
           ),
         _Phase.intro => _intro(),
         _Phase.playing => _playing(),
@@ -370,7 +372,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 12),
-        const Icon(Icons.sell_rounded, size: 72, color: AppColors.yellow),
+        const Icon(Icons.sell_rounded, size: 72, color: GameColors.yellow),
         const SizedBox(height: 16),
         const Text(
           'Tebak Harga ATK',
@@ -381,10 +383,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         const Text(
           'Berapa harga barang ini? Pilih jawaban yang benar sebelum waktu habis.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: GameColors.textSecondary),
         ),
         const SizedBox(height: 24),
         Card(
+        color: GameColors.surface,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -402,9 +405,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 16),
         Card(
+        color: GameColors.surface,
           child: ListTile(
             leading:
-                const Icon(Icons.emoji_events_rounded, color: AppColors.yellow),
+                const Icon(Icons.emoji_events_rounded, color: GameColors.yellow),
             title: const Text('Skor tertinggi'),
             trailing: Text(
               '$_highScore',
@@ -419,10 +423,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               : 'Soal diambil dari ${_pool.length} produk di katalog toko Anda.',
           textAlign: TextAlign.center,
           style:
-              const TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+              const TextStyle(color: GameColors.textSecondary, fontSize: 12.5),
         ),
         const SizedBox(height: 20),
         FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: GameColors.button, foregroundColor: GameColors.onButton),
           onPressed: _start,
           icon: const Icon(Icons.play_arrow_rounded),
           label: const Text('Mulai'),
@@ -435,7 +440,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: AppColors.yellow),
+            Icon(icon, size: 20, color: GameColors.yellow),
             const SizedBox(width: 12),
             Expanded(child: Text(text)),
           ],
@@ -449,17 +454,17 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final low = _remainingMs <= 5000;
 
     String feedback = '';
-    Color feedbackColor = AppColors.textSecondary;
+    Color feedbackColor = GameColors.textSecondary;
     if (answered) {
       if (_picked == q.correctIndex) {
         feedback = 'Benar! +$_lastGain poin'
             '${_streak >= 2 ? '  ·  beruntun $_streak' : ''}';
-        feedbackColor = AppColors.success;
+        feedbackColor = GameColors.success;
       } else {
         final prefix = _picked == -1 ? 'Waktu habis. ' : 'Salah. ';
         feedback =
             '${prefix}Harga sebenarnya ${Formatters.rupiah(q.item.price)}';
-        feedbackColor = AppColors.error;
+        feedbackColor = GameColors.error;
       }
     }
 
@@ -476,7 +481,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             Row(
               children: [
                 const Icon(Icons.star_rounded,
-                    size: 18, color: AppColors.yellow),
+                    size: 18, color: GameColors.yellow),
                 const SizedBox(width: 4),
                 Text(
                   '$_score',
@@ -493,18 +498,19 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           child: LinearProgressIndicator(
             value: _remainingMs / (PriceGame.secondsPerRound * 1000),
             minHeight: 8,
-            color: low ? AppColors.error : AppColors.yellow,
-            backgroundColor: AppColors.border,
+            color: low ? GameColors.error : GameColors.yellow,
+            backgroundColor: GameColors.border,
           ),
         ),
         const SizedBox(height: 20),
         Card(
+        color: GameColors.surface,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
             child: Column(
               children: [
                 const Icon(Icons.inventory_2_rounded,
-                    size: 40, color: AppColors.yellow),
+                    size: 40, color: GameColors.yellow),
                 const SizedBox(height: 12),
                 Text(
                   q.item.name,
@@ -515,7 +521,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 6),
                 Text(
                   q.item.category,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: const TextStyle(color: GameColors.textSecondary),
                 ),
                 const SizedBox(height: 12),
                 const Text('Berapa harganya?'),
@@ -534,6 +540,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 14),
           FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: GameColors.button, foregroundColor: GameColors.onButton),
             onPressed: _next,
             child: Text(isLast ? 'Lihat hasil' : 'Lanjut'),
           ),
@@ -547,22 +554,22 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final isCorrect = i == q.correctIndex;
     final isPicked = _picked == i;
 
-    Color border = AppColors.border;
-    Color bg = AppColors.surface;
-    Color fg = AppColors.white;
+    Color border = GameColors.border;
+    Color bg = GameColors.surface;
+    Color fg = GameColors.white;
     IconData? icon;
 
     if (answered) {
       if (isCorrect) {
-        border = AppColors.success;
-        bg = AppColors.success.withValues(alpha: 0.15);
+        border = GameColors.success;
+        bg = GameColors.success.withValues(alpha: 0.15);
         icon = Icons.check_circle_rounded;
       } else if (isPicked) {
-        border = AppColors.error;
-        bg = AppColors.error.withValues(alpha: 0.15);
+        border = GameColors.error;
+        bg = GameColors.error.withValues(alpha: 0.15);
         icon = Icons.cancel_rounded;
       } else {
-        fg = AppColors.textSecondary;
+        fg = GameColors.textSecondary;
       }
     }
 
@@ -597,7 +604,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 if (icon != null)
                   Icon(
                     icon,
-                    color: isCorrect ? AppColors.success : AppColors.error,
+                    color: isCorrect ? GameColors.success : GameColors.error,
                   ),
               ],
             ),
@@ -621,7 +628,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       children: [
         const SizedBox(height: 12),
         const Icon(Icons.emoji_events_rounded,
-            size: 72, color: AppColors.yellow),
+            size: 72, color: GameColors.yellow),
         const SizedBox(height: 12),
         Text(
           _verdict,
@@ -635,33 +642,34 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             style: const TextStyle(
               fontSize: 56,
               fontWeight: FontWeight.w800,
-              color: AppColors.yellow,
+              color: GameColors.yellow,
             ),
           ),
         ),
         const Center(
-          child: Text('poin', style: TextStyle(color: AppColors.textSecondary)),
+          child: Text('poin', style: TextStyle(color: GameColors.textSecondary)),
         ),
         if (_newRecord) ...[
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.yellow.withValues(alpha: 0.12),
+              color: GameColors.yellow.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border:
-                  Border.all(color: AppColors.yellow.withValues(alpha: 0.5)),
+                  Border.all(color: GameColors.yellow.withValues(alpha: 0.5)),
             ),
             child: const Text(
               'Rekor baru!',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  color: AppColors.yellow, fontWeight: FontWeight.w800),
+                  color: GameColors.yellow, fontWeight: FontWeight.w800),
             ),
           ),
         ],
         const SizedBox(height: 20),
         Card(
+        color: GameColors.surface,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Column(
@@ -675,12 +683,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 20),
         FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: GameColors.button, foregroundColor: GameColors.onButton),
           onPressed: _start,
           icon: const Icon(Icons.replay_rounded),
           label: const Text('Main lagi'),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
+          style: OutlinedButton.styleFrom(foregroundColor: GameColors.outlineText, side: BorderSide(color: GameColors.outlineBorder)),
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('Selesai'),
         ),
@@ -693,7 +703,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(color: AppColors.textSecondary)),
+            Text(label, style: const TextStyle(color: GameColors.textSecondary)),
             Text(value, style: const TextStyle(fontWeight: FontWeight.w800)),
           ],
         ),

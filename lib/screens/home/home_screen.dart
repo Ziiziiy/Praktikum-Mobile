@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/sync_service.dart';
 import '../../widgets/home_header.dart';
 import '../../widgets/noir_logo.dart';
@@ -15,10 +15,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const NoirLogo(width: 88)),
+      backgroundColor: HomeColors.background,
+      appBar: AppBar(
+        backgroundColor: HomeColors.appBar,title: const NoirLogo(width: 88)),
       body: RefreshIndicator(
-        color: AppColors.yellow,
-        backgroundColor: AppColors.surface,
+        color: HomeColors.yellow,
+        backgroundColor: HomeColors.surface,
         onRefresh: () => SyncService.instance.syncAll(),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -29,6 +31,7 @@ class HomeScreen extends StatelessWidget {
             const StockSummaryCard(),
             const SizedBox(height: 16),
             FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: HomeColors.button, foregroundColor: HomeColors.onButton),
               onPressed: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const SaleFormScreen())),
@@ -37,6 +40,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(foregroundColor: HomeColors.outlineText, side: BorderSide(color: HomeColors.outlineBorder)),
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const SalesHistoryScreen()),
               ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../services/auth_service.dart';
 import 'user_avatar.dart';
 
@@ -29,7 +29,7 @@ class HomeHeader extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(subtitle,
-                  style: const TextStyle(color: AppColors.textSecondary)),
+                  style: const TextStyle(color: HomeColors.textSecondary)),
             ],
           ),
         ),

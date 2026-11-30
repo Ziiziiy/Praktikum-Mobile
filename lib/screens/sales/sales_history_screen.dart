@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/sale_model.dart';
 import '../../services/db_helper.dart';
@@ -144,7 +144,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
     final current = TimeService.instance.displayZone.value;
     final action = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: SalesHistoryColors.surface,
       isScrollControlled: true,
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
@@ -164,14 +164,14 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
               Text(
                 '${s.qty} × ${Formatters.rupiah(s.unitPrice)} = '
                 '${Formatters.rupiah(s.total)}',
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: const TextStyle(color: SalesHistoryColors.textSecondary),
               ),
               const SizedBox(height: 16),
               const Text(
                 'Waktu input',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.yellow,
+                  color: SalesHistoryColors.yellow,
                 ),
               ),
               const SizedBox(height: 8),
@@ -188,8 +188,8 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                                 ? FontWeight.w800
                                 : FontWeight.w400,
                             color: z == current
-                                ? AppColors.yellow
-                                : AppColors.textSecondary,
+                                ? SalesHistoryColors.yellow
+                                : SalesHistoryColors.textSecondary,
                           ),
                         ),
                       ),
@@ -207,19 +207,19 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                 const Divider(height: 28),
                 Text(
                   'Ditolak server: ${s.syncError}',
-                  style: const TextStyle(color: AppColors.error),
+                  style: const TextStyle(color: SalesHistoryColors.error),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Stok tidak berkurang untuk penjualan ini.',
-                  style: TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: SalesHistoryColors.textSecondary),
                 ),
                 const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(
                     Icons.refresh_rounded,
-                    color: AppColors.yellow,
+                    color: SalesHistoryColors.yellow,
                   ),
                   title: const Text('Kirim ulang'),
                   onTap: () => Navigator.of(ctx).pop('retry'),
@@ -228,7 +228,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(
                     Icons.delete_outline_rounded,
-                    color: AppColors.error,
+                    color: SalesHistoryColors.error,
                   ),
                   title: const Text('Hapus dari perangkat'),
                   onTap: () => Navigator.of(ctx).pop('delete'),
@@ -254,14 +254,16 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
   Widget build(BuildContext context) {
     final rows = _rows();
     return Scaffold(
-      appBar: AppBar(title: const Text('Riwayat Penjualan')),
+      backgroundColor: SalesHistoryColors.background,
+      appBar: AppBar(
+        backgroundColor: SalesHistoryColors.appBar,title: const Text('Riwayat Penjualan')),
       body: !_loaded
           ? const Center(
-              child: CircularProgressIndicator(color: AppColors.yellow),
+              child: CircularProgressIndicator(color: SalesHistoryColors.yellow),
             )
           : RefreshIndicator(
-              color: AppColors.yellow,
-              backgroundColor: AppColors.surface,
+              color: SalesHistoryColors.yellow,
+              backgroundColor: SalesHistoryColors.surface,
               onRefresh: _refresh,
               child: _sales.isEmpty
                   ? const CustomScrollView(
@@ -309,6 +311,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
   Widget _buildHeader() {
     final zone = TimeService.instance.displayZone.value;
     return Card(
+        color: SalesHistoryColors.surface,
       margin: const EdgeInsets.only(bottom: 12),
       clipBehavior: Clip.antiAlias,
       child: Padding(
@@ -324,7 +327,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                     children: [
                       const Text(
                         'Penjualan hari ini',
-                        style: TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: SalesHistoryColors.textSecondary),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -332,7 +335,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.yellow,
+                          color: SalesHistoryColors.yellow,
                         ),
                       ),
                     ],
@@ -356,7 +359,7 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                     const Icon(
                       Icons.schedule_rounded,
                       size: 16,
-                      color: AppColors.textSecondary,
+                      color: SalesHistoryColors.textSecondary,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
@@ -364,14 +367,14 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
                         'Waktu ditampilkan dalam ${TimeService.zoneName(zone)}',
                         style: const TextStyle(
                           fontSize: 12.5,
-                          color: AppColors.textSecondary,
+                          color: SalesHistoryColors.textSecondary,
                         ),
                       ),
                     ),
                     const Icon(
                       Icons.chevron_right_rounded,
                       size: 18,
-                      color: AppColors.textSecondary,
+                      color: SalesHistoryColors.textSecondary,
                     ),
                   ],
                 ),
@@ -391,14 +394,14 @@ class _SalesHistoryScreenState extends State<SalesHistoryScreen> {
         children: [
           if (_pending > 0)
             _Notice(
-              color: AppColors.yellow,
+              color: SalesHistoryColors.yellow,
               text: '$_pending penjualan menunggu dikirim ke server. '
                   'Tarik ke bawah untuk mencoba lagi.',
             ),
           if (_rejected > 0) ...[
             if (_pending > 0) const SizedBox(height: 8),
             _Notice(
-              color: AppColors.error,
+              color: SalesHistoryColors.error,
               text: '$_rejected penjualan ditolak server. '
                   'Ketuk untuk melihat rincian, kirim ulang, atau hapus.',
             ),
@@ -421,7 +424,7 @@ class _DayHeader extends StatelessWidget {
         label,
         style: const TextStyle(
           fontWeight: FontWeight.w800,
-          color: AppColors.textSecondary,
+          color: SalesHistoryColors.textSecondary,
         ),
       ),
     );
@@ -445,17 +448,18 @@ class _SaleTile extends StatelessWidget {
     final Color statusColor;
     final String statusText;
     if (s.synced) {
-      statusColor = AppColors.success;
+      statusColor = SalesHistoryColors.success;
       statusText = 'Terkirim';
     } else if (s.isRejected) {
-      statusColor = AppColors.error;
+      statusColor = SalesHistoryColors.error;
       statusText = 'Ditolak';
     } else {
-      statusColor = AppColors.yellow;
+      statusColor = SalesHistoryColors.yellow;
       statusText = 'Menunggu';
     }
 
     return Card(
+        color: SalesHistoryColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -479,7 +483,7 @@ class _SaleTile extends StatelessWidget {
                       '${s.qty} × ${Formatters.rupiah(s.unitPrice)}',
                       style: const TextStyle(
                         fontSize: 12.5,
-                        color: AppColors.textSecondary,
+                        color: SalesHistoryColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -488,7 +492,7 @@ class _SaleTile extends StatelessWidget {
                         const Icon(
                           Icons.schedule_rounded,
                           size: 14,
-                          color: AppColors.yellow,
+                          color: SalesHistoryColors.yellow,
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -531,8 +535,8 @@ class _SaleTile extends StatelessWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: s.isRejected
-                          ? AppColors.textSecondary
-                          : AppColors.yellow,
+                          ? SalesHistoryColors.textSecondary
+                          : SalesHistoryColors.yellow,
                       decoration:
                           s.isRejected ? TextDecoration.lineThrough : null,
                     ),

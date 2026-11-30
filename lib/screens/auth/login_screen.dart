@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/validators.dart';
 import '../../services/api_client.dart';
 import '../../services/auth_service.dart';
@@ -121,6 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: LoginColors.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -146,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     const Text(
                       'Masuk untuk melanjutkan ke Noir.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: LoginColors.textSecondary),
                     ),
                     const SizedBox(height: 28),
 
@@ -195,15 +196,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.error.withValues(alpha: 0.12),
+                          color: LoginColors.error.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.5),
+                            color: LoginColors.error.withValues(alpha: 0.5),
                           ),
                         ),
                         child: Text(
                           _error!,
-                          style: const TextStyle(color: AppColors.error),
+                          style: const TextStyle(color: LoginColors.error),
                         ),
                       ),
                     ],
@@ -211,6 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     // Tombol Masuk dengan username dan password
                     const SizedBox(height: 22),
                     FilledButton(
+                      style: FilledButton.styleFrom(backgroundColor: LoginColors.button, foregroundColor: LoginColors.onButton),
                       onPressed: _loading ? null : _submit,
                       child: _loading
                           ? const SizedBox(
@@ -218,7 +220,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: AppColors.black,
+                                color: LoginColors.black,
                               ),
                             )
                           : const Text('Masuk'),
@@ -233,8 +235,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         label: Text('Masuk dengan biometrik (@$_bioUsername)'),
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(52),
-                          foregroundColor: AppColors.yellow,
-                          side: const BorderSide(color: AppColors.border),
+                          foregroundColor: LoginColors.outlineText,
+                          side: const BorderSide(color: LoginColors.outlineBorder),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),

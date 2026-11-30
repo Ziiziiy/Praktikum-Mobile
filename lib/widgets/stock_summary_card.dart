@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../models/product_model.dart';
 import '../screens/products/product_detail_screen.dart';
 import '../services/db_helper.dart';
@@ -47,6 +47,7 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+        color: HomeColors.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -54,7 +55,7 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
           children: [
             const Row(
               children: [
-                Icon(Icons.inventory_2_outlined, color: AppColors.yellow),
+                Icon(Icons.inventory_2_outlined, color: HomeColors.yellow),
                 SizedBox(width: 10),
                 Text(
                   'Ringkasan stok',
@@ -64,11 +65,11 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
             ),
             const SizedBox(height: 14),
             if (!_loaded)
-              const LinearProgressIndicator(color: AppColors.yellow)
+              const LinearProgressIndicator(color: HomeColors.yellow)
             else if (_summary.total == 0)
               const Text(
                 'Belum ada data produk. Tarik layar ke bawah untuk menyinkronkan.',
-                style: TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: HomeColors.textSecondary),
               )
             else ...[
               Row(
@@ -77,7 +78,7 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
                     child: _Stat(
                       value: _summary.total,
                       label: 'Produk',
-                      color: AppColors.white,
+                      color: HomeColors.white,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -86,8 +87,8 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
                       value: _summary.low,
                       label: 'Menipis',
                       color: _summary.low > 0
-                          ? AppColors.yellow
-                          : AppColors.success,
+                          ? HomeColors.yellow
+                          : HomeColors.success,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -96,8 +97,8 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
                       value: _summary.out,
                       label: 'Habis',
                       color: _summary.out > 0
-                          ? AppColors.error
-                          : AppColors.success,
+                          ? HomeColors.error
+                          : HomeColors.success,
                     ),
                   ),
                 ],
@@ -109,7 +110,7 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textSecondary,
+                    color: HomeColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -144,8 +145,8 @@ class _StockSummaryCardState extends State<StockSummaryCard> {
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                               color: p.isOutOfStock
-                                  ? AppColors.error
-                                  : AppColors.yellow,
+                                  ? HomeColors.error
+                                  : HomeColors.yellow,
                             ),
                           ),
                         ],
@@ -173,9 +174,9 @@ class _Stat extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
       decoration: BoxDecoration(
-        color: AppColors.black,
+        color: HomeColors.black,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: HomeColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,7 +194,7 @@ class _Stat extends StatelessWidget {
             label,
             style: const TextStyle(
               fontSize: 12.5,
-              color: AppColors.textSecondary,
+              color: HomeColors.textSecondary,
             ),
           ),
         ],

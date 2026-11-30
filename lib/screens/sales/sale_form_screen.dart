@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/product_model.dart';
 import '../../services/db_helper.dart';
@@ -124,7 +124,7 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
   Widget _buildList() {
     if (!_loaded) {
       return const Center(
-        child: CircularProgressIndicator(color: AppColors.yellow),
+        child: CircularProgressIndicator(color: SaleFormColors.yellow),
       );
     }
     if (_products.isEmpty) {
@@ -157,8 +157,8 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
     final total = p.price * _qty;
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.black,
-        border: Border(top: BorderSide(color: AppColors.border)),
+        color: SaleFormColors.black,
+        border: Border(top: BorderSide(color: SaleFormColors.border)),
       ),
       child: SafeArea(
         child: Padding(
@@ -181,7 +181,7 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
                 '${Formatters.rupiah(p.price)} · stok tersedia ${p.stock}',
                 style: const TextStyle(
                   fontSize: 12.5,
-                  color: AppColors.textSecondary,
+                  color: SaleFormColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 10),
@@ -204,7 +204,7 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.yellow,
+                        color: SaleFormColors.yellow,
                       ),
                     ),
                   ),
@@ -212,6 +212,7 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
               ),
               const SizedBox(height: 10),
               FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: SaleFormColors.button, foregroundColor: SaleFormColors.onButton),
                 onPressed: _saving ? null : _save,
                 child: _saving
                     ? const SizedBox(
@@ -219,7 +220,7 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AppColors.black,
+                          color: SaleFormColors.black,
                         ),
                       )
                     : const Text('Catat Penjualan'),
@@ -235,7 +236,9 @@ class _SaleFormScreenState extends State<SaleFormScreen> {
   Widget build(BuildContext context) {
     final selected = _selected;
     return Scaffold(
-      appBar: AppBar(title: const Text('Catat Penjualan')),
+      backgroundColor: SaleFormColors.background,
+      appBar: AppBar(
+        backgroundColor: SaleFormColors.appBar,title: const Text('Catat Penjualan')),
       body: Column(
         children: [
           Padding(

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/time_service.dart';
 
 class TimeSettingsScreen extends StatefulWidget {
@@ -37,7 +37,9 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Zona Waktu')),
+      backgroundColor: TimeColors.background,
+      appBar: AppBar(
+        backgroundColor: TimeColors.appBar,title: const Text('Zona Waktu')),
       body: ValueListenableBuilder<AppZone>(
         valueListenable: _time.displayZone,
         builder: (context, selected, _) => ListView(
@@ -46,7 +48,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
             const Text(
               'Pilih zona waktu untuk menampilkan jam di seluruh aplikasi: '
               'waktu input penjualan, riwayat, dan catatan blockchain.',
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: TimeColors.textSecondary),
             ),
             const SizedBox(height: 16),
             for (final z in AppZone.values) _option(z, selected),
@@ -56,7 +58,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
             const Text(
               'Waktu input disimpan dalam UTC, sehingga tetap akurat di zona '
               'mana pun. London otomatis memakai BST (musim panas) atau GMT.',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+              style: TextStyle(color: TimeColors.textSecondary, fontSize: 12.5),
             ),
           ],
         ),
@@ -71,12 +73,12 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: isSelected
-            ? AppColors.yellow.withValues(alpha: 0.12)
-            : AppColors.surface,
+            ? TimeColors.yellow.withValues(alpha: 0.12)
+            : TimeColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: isSelected ? AppColors.yellow : AppColors.border,
+            color: isSelected ? TimeColors.yellow : TimeColors.border,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -88,7 +90,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
             isSelected
                 ? Icons.check_circle_rounded
                 : Icons.radio_button_unchecked_rounded,
-            color: isSelected ? AppColors.yellow : AppColors.textSecondary,
+            color: isSelected ? TimeColors.yellow : TimeColors.textSecondary,
           ),
           title: Text(
             TimeService.zoneName(z),
@@ -96,7 +98,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
           ),
           subtitle: Text(
             _offsetLabel(z),
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: const TextStyle(color: TimeColors.textSecondary),
           ),
           trailing: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -112,7 +114,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
               Text(
                 TimeService.abbreviation(z, _now),
                 style: const TextStyle(
-                  color: AppColors.textSecondary,
+                  color: TimeColors.textSecondary,
                   fontSize: 12,
                 ),
               ),
@@ -129,6 +131,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
     final sel = TimeService.formatHm(TimeService.toZone(_now, selected));
     final abbr = TimeService.abbreviation(selected, _now);
     return Card(
+        color: TimeColors.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -140,7 +143,7 @@ class _TimeSettingsScreenState extends State<TimeSettingsScreen> {
               '$sel $abbr',
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
-                color: AppColors.yellow,
+                color: TimeColors.yellow,
               ),
             ),
           ],

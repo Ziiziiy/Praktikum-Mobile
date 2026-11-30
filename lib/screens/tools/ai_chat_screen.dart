@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/ai_service.dart';
 import '../../services/api_client.dart';
 
@@ -98,7 +98,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AiChatColors.background,
       appBar: AppBar(
+        backgroundColor: AiChatColors.appBar,
         title: const Text('Asisten ATK'),
         actions: [
           IconButton(
@@ -143,7 +145,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.smart_toy_rounded,
-                size: 56, color: AppColors.yellow),
+                size: 56, color: AiChatColors.yellow),
             const SizedBox(height: 16),
             const Text(
               'Tanya soal stok',
@@ -153,7 +155,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             const Text(
               'Asisten menjawab berdasarkan data stok dan penjualan toko Anda.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AiChatColors.textSecondary),
             ),
             const SizedBox(height: 20),
             Wrap(
@@ -173,7 +175,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             const Text(
               'Jawaban AI bisa keliru. Periksa angka penting di menu Produk.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+              style: TextStyle(color: AiChatColors.textSecondary, fontSize: 12.5),
             ),
           ],
         ),
@@ -184,8 +186,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
   Widget _inputBar() {
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.black,
-        border: Border(top: BorderSide(color: AppColors.border)),
+        color: AiChatColors.black,
+        border: Border(top: BorderSide(color: AiChatColors.border)),
       ),
       child: SafeArea(
         top: false,
@@ -216,7 +218,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 tooltip: 'Kirim',
                 onPressed: _sending ? null : _send,
                 icon: const Icon(Icons.send_rounded),
-                color: AppColors.yellow,
+                color: AiChatColors.yellow,
               ),
             ],
           ),
@@ -240,16 +242,16 @@ class _Bubble extends StatelessWidget {
     BoxBorder? border;
 
     if (isUser) {
-      bg = AppColors.yellow;
-      fg = AppColors.black;
+      bg = AiChatColors.yellow;
+      fg = AiChatColors.black;
     } else if (msg.isError) {
-      bg = AppColors.error.withValues(alpha: 0.12);
-      fg = AppColors.error;
-      border = Border.all(color: AppColors.error.withValues(alpha: 0.5));
+      bg = AiChatColors.error.withValues(alpha: 0.12);
+      fg = AiChatColors.error;
+      border = Border.all(color: AiChatColors.error.withValues(alpha: 0.5));
     } else {
-      bg = AppColors.surface;
-      fg = AppColors.white;
-      border = Border.all(color: AppColors.border);
+      bg = AiChatColors.surface;
+      fg = AiChatColors.white;
+      border = Border.all(color: AiChatColors.border);
     }
 
     return Align(
@@ -286,7 +288,7 @@ class _Bubble extends StatelessWidget {
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Coba lagi'),
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.error,
+                  foregroundColor: AiChatColors.error,
                   padding: EdgeInsets.zero,
                   minimumSize: const Size(0, 32),
                 ),
@@ -313,13 +315,13 @@ class _TypingRow extends StatelessWidget {
             height: 16,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: AppColors.yellow,
+              color: AiChatColors.yellow,
             ),
           ),
           SizedBox(width: 10),
           Text(
             'Asisten sedang menulis...',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AiChatColors.textSecondary),
           ),
         ],
       ),

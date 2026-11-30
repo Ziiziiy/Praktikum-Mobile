@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/product_list_controller.dart';
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../models/product_model.dart';
 import '../../services/product_service.dart';
 import '../../services/sync_service.dart';
@@ -64,14 +64,48 @@ class _ProductListScreenState extends State<ProductListScreen> {
         selected: selected,
         onSelected: (_) => onTap(),
         showCheckmark: false,
-        selectedColor: AppColors.yellow,
-        backgroundColor: AppColors.surface,
-        side: const BorderSide(color: AppColors.border),
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        selectedColor: ProductListColors.yellow,
+        backgroundColor: ProductListColors.surface,
+        side: const BorderSide(color: ProductListColors.border),
         labelStyle: TextStyle(
-          color: selected ? AppColors.black : AppColors.white,
+          color: selected ? ProductListColors.black : ProductListColors.white,
           fontWeight: FontWeight.w600,
+          fontSize: 13,
         ),
       ),
+    );
+  }
+
+  /// Satu bagian chip: judul kecil, baris chip, lalu jarak.
+  Widget _chipSection(String title, List<Widget> Function() chips) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: ProductListColors.textSecondary,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 36,
+          child: Obx(
+            () => ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              children: chips(),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
     );
   }
 
@@ -79,7 +113,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
     return Obx(() {
       if (!_c.loaded.value) {
         return const Center(
-          child: CircularProgressIndicator(color: AppColors.yellow),
+          child: CircularProgressIndicator(color: ProductListColors.yellow),
         );
       }
 
@@ -87,8 +121,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
       final filtering = _c.filtering;
 
       return RefreshIndicator(
-        color: AppColors.yellow,
-        backgroundColor: AppColors.surface,
+        color: ProductListColors.yellow,
+        backgroundColor: ProductListColors.surface,
         onRefresh: _refresh,
         child: items.isEmpty
             ? CustomScrollView(
@@ -131,25 +165,20 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 
   /// Chip kondisi stok: Semua / Menipis / Habis / Aman, lengkap dengan jumlahnya.
-  Widget _stockChips() {
-    return SizedBox(
-      height: 44,
-      child: Obx(
-        () => ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: [
-            for (final f in StockFilter.values)
-              _chip(
-                '${f.label} (${_c.countOf(f)})',
-                _c.stockFilter.value == f,
-                () => _c.setStockFilter(f),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _stockChips() => _chipSection('Kondisi stok', () => [
+        for (final f in StockFilter.values)
+          _chip(
+            '${f.label} (${_c.countOf(f)})',
+            _c.stockFilter.value == f,
+            () => _c.setStockFilter(f),
+          ),
+      ]);
+
+  Widget _categoryChips() => _chipSection('Kategori', () => [
+        _chip('Semua', _c.category.value == null, () => _c.setCategory(null)),
+        for (final cat in _c.categories)
+          _chip(cat, _c.category.value == cat, () => _c.setCategory(cat)),
+      ]);
 
   Widget _sortMenu() {
     return PopupMenuButton<ProductSort>(
@@ -170,14 +199,16 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ProductListColors.background,
       appBar: AppBar(
+        backgroundColor: ProductListColors.appBar,
         title: const Text('Produk & Stok'),
         actions: [_sortMenu()],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _add,
-        backgroundColor: AppColors.yellow,
-        foregroundColor: AppColors.black,
+        backgroundColor: ProductListColors.button,
+        foregroundColor: ProductListColors.onButton,
         icon: const Icon(Icons.add_rounded),
         label: const Text('Produk'),
       ),
@@ -207,31 +238,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
               ),
             ),
           ),
-          // Baris 1: kondisi stok.
           _stockChips(),
-          // Baris 2: kategori.
-          SizedBox(
-            height: 44,
-            child: Obx(
-              () => ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  _chip(
-                    'Semua kategori',
-                    _c.category.value == null,
-                    () => _c.setCategory(null),
-                  ),
-                  for (final cat in _c.categories)
-                    _chip(
-                      cat,
-                      _c.category.value == cat,
-                      () => _c.setCategory(cat),
-                    ),
-                ],
-              ),
-            ),
-          ),
+          _categoryChips(),
           Obx(
             () => Padding(
               padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
@@ -240,7 +248,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 child: Text(
                   'Menampilkan ${_c.visible.length} dari ${_c.products.length} produk',
                   style: const TextStyle(
-                    color: AppColors.white,
+                    color: ProductListColors.white,
                     fontSize: 12,
                   ),
                 ),

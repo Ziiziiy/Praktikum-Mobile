@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/api_client.dart';
 import '../../services/feedback_service.dart';
 
@@ -72,7 +72,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Saran & Kesan')),
+      backgroundColor: FeedbackColors.background,
+      appBar: AppBar(
+        backgroundColor: FeedbackColors.appBar,title: const Text('Saran & Kesan')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -88,7 +90,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 const SizedBox(height: 6),
                 const Text(
                   'Tuliskan kesan dan saran Anda untuk mata kuliah ini.',
-                  style: TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: FeedbackColors.textSecondary),
                 ),
                 const SizedBox(height: 24),
                 const Text('Penilaian',
@@ -113,8 +115,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             ? Icons.star_rounded
                             : Icons.star_outline_rounded,
                         color: value <= _rating
-                            ? AppColors.yellow
-                            : AppColors.textSecondary,
+                            ? FeedbackColors.yellow
+                            : FeedbackColors.textSecondary,
                       ),
                     );
                   }),
@@ -152,24 +154,25 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.error.withValues(alpha: 0.12),
+                      color: FeedbackColors.error.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: AppColors.error.withValues(alpha: 0.5)),
+                          color: FeedbackColors.error.withValues(alpha: 0.5)),
                     ),
                     child: Text(_error!,
-                        style: const TextStyle(color: AppColors.error)),
+                        style: const TextStyle(color: FeedbackColors.error)),
                   ),
                 ],
                 const SizedBox(height: 22),
                 FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: FeedbackColors.button, foregroundColor: FeedbackColors.onButton),
                   onPressed: _loading ? null : _submit,
                   child: _loading
                       ? const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.black),
+                              strokeWidth: 2, color: FeedbackColors.black),
                         )
                       : const Text('Kirim'),
                 ),

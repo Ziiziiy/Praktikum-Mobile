@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../core/utils/formatters.dart';
 import '../models/product_model.dart';
 
@@ -23,16 +23,17 @@ class ProductCard extends StatelessWidget {
     final Color stockColor;
     if (p.isOutOfStock) {
       stockText = 'Habis';
-      stockColor = AppColors.error;
+      stockColor = ProductListColors.error;
     } else if (p.isLowStock) {
       stockText = 'Menipis · ${p.stock}';
-      stockColor = AppColors.yellow;
+      stockColor = ProductListColors.yellow;
     } else {
       stockText = 'Stok ${p.stock}';
-      stockColor = AppColors.textSecondary;
+      stockColor = ProductListColors.textSecondary;
     }
 
     return Card(
+        color: ProductListColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -45,11 +46,11 @@ class ProductCard extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: AppColors.black,
+                  color: ProductListColors.black,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.inventory_2_outlined,
-                    color: AppColors.yellow),
+                    color: ProductListColors.yellow),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -69,13 +70,13 @@ class ProductCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 12.5, color: AppColors.textSecondary),
+                          fontSize: 12.5, color: ProductListColors.textSecondary),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       Formatters.rupiah(p.price),
                       style: const TextStyle(
-                        color: AppColors.yellow,
+                        color: ProductListColors.yellow,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

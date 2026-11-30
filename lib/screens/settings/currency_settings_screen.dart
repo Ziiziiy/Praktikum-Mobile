@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../services/currency_service.dart';
 import '../../services/money_service.dart';
@@ -59,7 +59,9 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mata Uang')),
+      backgroundColor: CurrencyColors.background,
+      appBar: AppBar(
+        backgroundColor: CurrencyColors.appBar,title: const Text('Mata Uang')),
       body: ListenableBuilder(
         listenable: _money,
         builder: (context, _) => ListView(
@@ -68,7 +70,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
             const Text(
               'Pilih mata uang untuk menampilkan harga di seluruh aplikasi: '
               'produk, catatan penjualan, dan riwayat.',
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: CurrencyColors.textSecondary),
             ),
             const SizedBox(height: 16),
             for (final code in CurrencyService.currencies) _option(code),
@@ -78,6 +80,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
             _rateCard(),
             const SizedBox(height: 16),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(foregroundColor: CurrencyColors.outlineText, side: BorderSide(color: CurrencyColors.outlineBorder)),
               onPressed: _refreshing ? null : _refresh,
               icon: _refreshing
                   ? const SizedBox(
@@ -93,7 +96,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
               'Data tetap tersimpan dalam Rupiah. Konversi hanya mengubah '
               'tampilan dan memakai kurs terbaru, termasuk untuk transaksi lama. '
               'Isian harga produk tetap dalam Rupiah.',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+              style: TextStyle(color: CurrencyColors.textSecondary, fontSize: 12.5),
             ),
           ],
         ),
@@ -108,12 +111,12 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: selected
-            ? AppColors.yellow.withValues(alpha: 0.12)
-            : AppColors.surface,
+            ? CurrencyColors.yellow.withValues(alpha: 0.12)
+            : CurrencyColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: selected ? AppColors.yellow : AppColors.border,
+            color: selected ? CurrencyColors.yellow : CurrencyColors.border,
             width: selected ? 2 : 1,
           ),
         ),
@@ -129,7 +132,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: AppColors.yellow,
+                color: CurrencyColors.yellow,
               ),
             ),
           ),
@@ -139,7 +142,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
           ),
           subtitle: Text(
             code,
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: const TextStyle(color: CurrencyColors.textSecondary),
           ),
           trailing: busy
               ? const SizedBox(
@@ -148,7 +151,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : selected
-              ? const Icon(Icons.check_circle_rounded, color: AppColors.yellow)
+              ? const Icon(Icons.check_circle_rounded, color: CurrencyColors.yellow)
               : null,
           onTap: () => _select(code),
         ),
@@ -158,6 +161,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
 
   Widget _example() {
     return Card(
+        color: CurrencyColors.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -169,7 +173,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
               _money.format(52000),
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
-                color: AppColors.yellow,
+                color: CurrencyColors.yellow,
               ),
             ),
           ],
@@ -187,18 +191,20 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
     final r = _money.rates;
     if (r == null) {
       return const Card(
+        color: CurrencyColors.surface,
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Text(
             'Belum ada kurs tersimpan. Sambungkan internet, lalu pilih '
             'mata uang atau tekan Perbarui kurs.',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: CurrencyColors.textSecondary),
           ),
         ),
       );
     }
     final updated = Formatters.dateTime(r.fetchedAt.toIso8601String());
     return Card(
+        color: CurrencyColors.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -217,7 +223,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen> {
             Text(
               'Diperbarui $updated',
               style: const TextStyle(
-                color: AppColors.textSecondary,
+                color: CurrencyColors.textSecondary,
                 fontSize: 12.5,
               ),
             ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../screens/tools/location_screen.dart';
 
 import '../screens/tools/blockchain_screen.dart';
@@ -85,10 +85,10 @@ class _ToolTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: HomeColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.border),
+        side: const BorderSide(color: HomeColors.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -100,7 +100,7 @@ class _ToolTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(tool.icon, color: AppColors.yellow, size: 28),
+              Icon(tool.icon, color: HomeColors.yellow, size: 28),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -114,7 +114,7 @@ class _ToolTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: AppColors.textSecondary,
+                      color: HomeColors.textSecondary,
                       fontSize: 12,
                     ),
                   ),

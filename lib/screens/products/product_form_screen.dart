@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../models/product_model.dart';
 import '../../services/api_client.dart';
 import '../../services/db_helper.dart';
@@ -127,7 +127,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     final digitsOnly = [FilteringTextInputFormatter.digitsOnly];
 
     return Scaffold(
-      appBar: AppBar(title: Text(_isEdit ? 'Ubah Produk' : 'Tambah Produk')),
+      backgroundColor: ProductFormColors.background,
+      appBar: AppBar(
+        backgroundColor: ProductFormColors.appBar,title: Text(_isEdit ? 'Ubah Produk' : 'Tambah Produk')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -175,8 +177,8 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                       for (final c in _categories)
                         ActionChip(
                           label: Text(c),
-                          backgroundColor: AppColors.surface,
-                          side: const BorderSide(color: AppColors.border),
+                          backgroundColor: ProductFormColors.surface,
+                          side: const BorderSide(color: ProductFormColors.border),
                           onPressed: _loading
                               ? null
                               : () => setState(() => _category.text = c),
@@ -244,7 +246,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   const Text(
                     'Stok yang diisi di sini menimpa stok saat ini di server.',
                     style: TextStyle(
-                        fontSize: 12.5, color: AppColors.textSecondary),
+                        fontSize: 12.5, color: ProductFormColors.textSecondary),
                   ),
                 ],
                 if (_error != null) ...[
@@ -252,24 +254,25 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.error.withValues(alpha: 0.12),
+                      color: ProductFormColors.error.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: AppColors.error.withValues(alpha: 0.5)),
+                          color: ProductFormColors.error.withValues(alpha: 0.5)),
                     ),
                     child: Text(_error!,
-                        style: const TextStyle(color: AppColors.error)),
+                        style: const TextStyle(color: ProductFormColors.error)),
                   ),
                 ],
                 const SizedBox(height: 22),
                 FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: ProductFormColors.button, foregroundColor: ProductFormColors.onButton),
                   onPressed: _loading ? null : _submit,
                   child: _loading
                       ? const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.black),
+                              strokeWidth: 2, color: ProductFormColors.black),
                         )
                       : Text(_isEdit ? 'Simpan Perubahan' : 'Tambah Produk'),
                 ),

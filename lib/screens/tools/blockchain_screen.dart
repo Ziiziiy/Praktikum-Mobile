@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/block_model.dart';
 import '../../services/api_client.dart';
@@ -74,7 +74,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
   void _showDetail(BlockModel b) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: BlockchainColors.surface,
       isScrollControlled: true,
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -113,7 +113,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
         Text(
           label,
           style: const TextStyle(
-            color: AppColors.textSecondary,
+            color: BlockchainColors.textSecondary,
             fontSize: 12.5,
           ),
         ),
@@ -132,7 +132,9 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: BlockchainColors.background,
       appBar: AppBar(
+        backgroundColor: BlockchainColors.appBar,
         title: const Text('Blockchain'),
         actions: [
           IconButton(
@@ -149,7 +151,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
   Widget _body() {
     if (_loading && _blocks.isEmpty) {
       return const Center(
-        child: CircularProgressIndicator(color: AppColors.yellow),
+        child: CircularProgressIndicator(color: BlockchainColors.yellow),
       );
     }
     if (_error != null && _blocks.isEmpty) {
@@ -157,8 +159,8 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
     }
 
     return RefreshIndicator(
-      color: AppColors.yellow,
-      backgroundColor: AppColors.surface,
+      color: BlockchainColors.yellow,
+      backgroundColor: BlockchainColors.surface,
       onRefresh: _load,
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -198,6 +200,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Card(
+        color: BlockchainColors.surface,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -210,18 +213,19 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
                   const SizedBox(height: 8),
                   Text(
                     '${_blocks.length} blok · $saleCount penjualan tercatat',
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: const TextStyle(color: BlockchainColors.textSecondary),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Penjualan baru tercatat setelah terkirim ke server.',
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: BlockchainColors.textSecondary,
                       fontSize: 12.5,
                     ),
                   ),
                   const SizedBox(height: 14),
                   FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: BlockchainColors.button, foregroundColor: BlockchainColors.onButton),
                     onPressed: (_verifying || _blocks.isEmpty) ? null : _verify,
                     icon: _verifying
                         ? const SizedBox(
@@ -229,7 +233,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
                             height: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: AppColors.black,
+                              color: BlockchainColors.black,
                             ),
                           )
                         : const Icon(Icons.verified_user_rounded),
@@ -244,12 +248,12 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: (r.ok ? AppColors.success : AppColors.error).withValues(
+                color: (r.ok ? BlockchainColors.success : BlockchainColors.error).withValues(
                   alpha: 0.12,
                 ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: (r.ok ? AppColors.success : AppColors.error)
+                  color: (r.ok ? BlockchainColors.success : BlockchainColors.error)
                       .withValues(alpha: 0.5),
                 ),
               ),
@@ -258,7 +262,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
                 children: [
                   Icon(
                     r.ok ? Icons.check_circle_rounded : Icons.error_rounded,
-                    color: r.ok ? AppColors.success : AppColors.error,
+                    color: r.ok ? BlockchainColors.success : BlockchainColors.error,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -269,7 +273,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
                           r.ok ? 'Integritas terjaga' : 'Integritas terganggu',
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
-                            color: r.ok ? AppColors.success : AppColors.error,
+                            color: r.ok ? BlockchainColors.success : BlockchainColors.error,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -279,7 +283,7 @@ class _BlockchainScreenState extends State<BlockchainScreen> {
                           Text(
                             verifiedLabel,
                             style: const TextStyle(
-                              color: AppColors.textSecondary,
+                              color: BlockchainColors.textSecondary,
                               fontSize: 12.5,
                             ),
                           ),
@@ -321,11 +325,12 @@ class _BlockTile extends StatelessWidget {
               '${Formatters.dateTime(b.createdAt)}';
 
     return Card(
+        color: BlockchainColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: isBad ? AppColors.error : AppColors.border,
+          color: isBad ? BlockchainColors.error : BlockchainColors.border,
           width: isBad ? 2 : 1,
         ),
       ),
@@ -337,8 +342,8 @@ class _BlockTile extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: isBad ? AppColors.error : AppColors.yellow,
-                foregroundColor: AppColors.black,
+                backgroundColor: isBad ? BlockchainColors.error : BlockchainColors.yellow,
+                foregroundColor: BlockchainColors.black,
                 child: Text(
                   '#${b.index}',
                   style: const TextStyle(
@@ -362,7 +367,7 @@ class _BlockTile extends StatelessWidget {
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        color: AppColors.textSecondary,
+                        color: BlockchainColors.textSecondary,
                         fontSize: 12.5,
                       ),
                     ),
@@ -371,7 +376,7 @@ class _BlockTile extends StatelessWidget {
                       'hash ${BlockModel.shortHash(b.hash)}',
                       style: const TextStyle(
                         fontFamily: 'monospace',
-                        color: AppColors.textSecondary,
+                        color: BlockchainColors.textSecondary,
                         fontSize: 11.5,
                       ),
                     ),
@@ -380,7 +385,7 @@ class _BlockTile extends StatelessWidget {
               ),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: AppColors.textSecondary,
+                color: BlockchainColors.textSecondary,
               ),
             ],
           ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/product_model.dart';
 import '../../services/db_helper.dart';
@@ -70,7 +70,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final p = _product;
 
     return Scaffold(
+      backgroundColor: ProductDetailColors.background,
       appBar: AppBar(
+        backgroundColor: ProductDetailColors.appBar,
         title: const Text('Detail Produk'),
         actions: [
           if (p != null)
@@ -83,7 +85,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       ),
       body: !_loaded
           ? const Center(
-              child: CircularProgressIndicator(color: AppColors.yellow),
+              child: CircularProgressIndicator(color: ProductDetailColors.yellow),
             )
           : p == null
               ? const EmptyState(
@@ -101,13 +103,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final Color statusColor;
     if (p.isOutOfStock) {
       statusText = 'Habis';
-      statusColor = AppColors.error;
+      statusColor = ProductDetailColors.error;
     } else if (p.isLowStock) {
       statusText = 'Stok menipis';
-      statusColor = AppColors.yellow;
+      statusColor = ProductDetailColors.yellow;
     } else {
       statusText = 'Tersedia';
-      statusColor = AppColors.success;
+      statusColor = ProductDetailColors.success;
     }
 
     final description = (p.description ?? '').trim();
@@ -118,15 +120,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         Container(
           height: 160,
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: ProductDetailColors.surface,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: ProductDetailColors.border),
           ),
           child: const Center(
             child: Icon(
               Icons.inventory_2_outlined,
               size: 64,
-              color: AppColors.yellow,
+              color: ProductDetailColors.yellow,
             ),
           ),
         ),
@@ -147,11 +149,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.w800,
-            color: AppColors.yellow,
+            color: ProductDetailColors.yellow,
           ),
         ),
         const SizedBox(height: 20),
         Card(
+        color: ProductDetailColors.surface,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Column(
@@ -169,6 +172,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
         const SizedBox(height: 16),
         FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: ProductDetailColors.button, foregroundColor: ProductDetailColors.onButton),
           onPressed: () => _addStock(p),
           icon: const Icon(Icons.add_box_rounded),
           label: const Text('Tambah stok'),
@@ -181,7 +185,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         const SizedBox(height: 6),
         Text(
           description.isEmpty ? '-' : description,
-          style: const TextStyle(color: AppColors.textSecondary, height: 1.4),
+          style: const TextStyle(color: ProductDetailColors.textSecondary, height: 1.4),
         ),
       ],
     );
@@ -197,13 +201,13 @@ class _Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: ProductDetailColors.surface,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: ProductDetailColors.border),
       ),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 12.5, color: AppColors.grey),
+        style: const TextStyle(fontSize: 12.5, color: ProductDetailColors.grey),
       ),
     );
   }
@@ -223,12 +227,12 @@ class _InfoRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: AppColors.textSecondary)),
+          Text(label, style: const TextStyle(color: ProductDetailColors.textSecondary)),
           Text(
             value,
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              color: valueColor ?? AppColors.white,
+              color: valueColor ?? ProductDetailColors.white,
             ),
           ),
         ],

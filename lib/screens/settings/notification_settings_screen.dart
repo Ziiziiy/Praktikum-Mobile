@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../controllers/notification_settings_controller.dart';
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../services/notification_prefs_service.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
@@ -69,7 +69,7 @@ class _NotificationSettingsScreenState
     final yes = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: NotificationColors.surface,
         title: const Text('Hapus riwayat?'),
         content: const Text('Semua catatan notifikasi akan dihapus.'),
         actions: [
@@ -127,19 +127,20 @@ class _NotificationSettingsScreenState
               child: Center(
                 child: Text(
                   'Belum ada notifikasi.',
-                  style: TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: NotificationColors.textSecondary),
                 ),
               ),
             )
           else
             for (final n in items)
               Card(
+        color: NotificationColors.surface,
                 child: ListTile(
-                  leading: Icon(_icon(n.type), color: AppColors.yellow),
+                  leading: Icon(_icon(n.type), color: NotificationColors.yellow),
                   title: Text(n.title),
                   subtitle: Text(
                     '${n.body}\n${_label(n.type)} • ${_fmt.format(n.time)}',
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: const TextStyle(color: NotificationColors.textSecondary),
                   ),
                   isThreeLine: true,
                 ),
@@ -152,11 +153,14 @@ class _NotificationSettingsScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengaturan Notifikasi')),
+      backgroundColor: NotificationColors.background,
+      appBar: AppBar(
+        backgroundColor: NotificationColors.appBar,title: const Text('Pengaturan Notifikasi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
+        color: NotificationColors.surface,
             child: Column(
               children: [
                 Obx(
@@ -165,27 +169,27 @@ class _NotificationSettingsScreenState
                     onChanged: _c.busy.value ? null : _toggle,
                     secondary: const Icon(
                       Icons.alarm_rounded,
-                      color: AppColors.yellow,
+                      color: NotificationColors.yellow,
                     ),
                     title: const Text('Pengingat stok harian'),
                     subtitle: const Text(
                       'Ingatkan untuk cek stok setiap hari.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: NotificationColors.textSecondary),
                     ),
                   ),
                 ),
-                const Divider(height: 1, color: AppColors.border),
+                const Divider(height: 1, color: NotificationColors.border),
                 Obx(
                   () => ListTile(
                     enabled: _c.enabled.value && !_c.busy.value,
                     leading: const Icon(
                       Icons.schedule_rounded,
-                      color: AppColors.yellow,
+                      color: NotificationColors.yellow,
                     ),
                     title: const Text('Jam pengingat'),
                     subtitle: const Text(
                       'Notifikasi muncul pada jam ini setiap hari.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: NotificationColors.textSecondary),
                     ),
                     trailing: Text(
                       _c.timeLabel,
@@ -197,11 +201,11 @@ class _NotificationSettingsScreenState
                     onTap: _pickTime,
                   ),
                 ),
-                const Divider(height: 1, color: AppColors.border),
+                const Divider(height: 1, color: NotificationColors.border),
                 ListTile(
                   leading: const Icon(
                     Icons.notifications_active_outlined,
-                    color: AppColors.yellow,
+                    color: NotificationColors.yellow,
                   ),
                   title: const Text('Kirim notifikasi tes'),
                   onTap: () async {

@@ -3,7 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../core/constants/app_colors.dart';
+import '../../core/constants/page_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../services/geocoding_service.dart';
 import '../../services/location_service.dart';
@@ -190,7 +190,9 @@ class _LocationScreenState extends State<LocationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: LocationColors.background,
       appBar: AppBar(
+        backgroundColor: LocationColors.appBar,
         title: const Text('Lokasi & Jarak'),
         actions: [
           IconButton(
@@ -244,7 +246,7 @@ class _LocationScreenState extends State<LocationScreen> {
               Polyline(
                 points: [me, dest],
                 strokeWidth: 4,
-                color: AppColors.yellow,
+                color: LocationColors.yellow,
               ),
             ],
           ),
@@ -272,7 +274,7 @@ class _LocationScreenState extends State<LocationScreen> {
                 child: const Icon(
                   Icons.location_on_rounded,
                   size: 44,
-                  color: AppColors.error,
+                  color: LocationColors.error,
                 ),
               ),
           ],
@@ -297,7 +299,7 @@ class _LocationScreenState extends State<LocationScreen> {
           decoration: InputDecoration(
             hintText: 'Cari kota atau tempat, mis. Bandung',
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: LocationColors.surface,
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _searching
                 ? const Padding(
@@ -322,27 +324,29 @@ class _LocationScreenState extends State<LocationScreen> {
                       ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppColors.border),
+              borderSide: const BorderSide(color: LocationColors.border),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppColors.border),
+              borderSide: const BorderSide(color: LocationColors.border),
             ),
           ),
         ),
         if (_searchError != null)
           Card(
+        color: LocationColors.surface,
             margin: const EdgeInsets.only(top: 6),
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Text(
                 _searchError!,
-                style: const TextStyle(color: AppColors.error),
+                style: const TextStyle(color: LocationColors.error),
               ),
             ),
           ),
         if (_results.isNotEmpty)
           Card(
+        color: LocationColors.surface,
             margin: const EdgeInsets.only(top: 6),
             clipBehavior: Clip.antiAlias,
             child: ConstrainedBox(
@@ -352,14 +356,14 @@ class _LocationScreenState extends State<LocationScreen> {
                 padding: EdgeInsets.zero,
                 itemCount: _results.length,
                 separatorBuilder: (context, index) =>
-                    const Divider(height: 1, color: AppColors.border),
+                    const Divider(height: 1, color: LocationColors.border),
                 itemBuilder: (context, i) {
                   final p = _results[i];
                   return ListTile(
                     dense: true,
                     leading: const Icon(
                       Icons.place_outlined,
-                      color: AppColors.yellow,
+                      color: LocationColors.yellow,
                     ),
                     title: Text(
                       p.name,
@@ -372,7 +376,7 @@ class _LocationScreenState extends State<LocationScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: AppColors.textSecondary,
+                        color: LocationColors.textSecondary,
                         fontSize: 12,
                       ),
                     ),
@@ -409,7 +413,7 @@ class _LocationScreenState extends State<LocationScreen> {
           const Text(
             'Ketuk peta atau cari nama tempat untuk melihat jaraknya dari '
             'lokasi Anda.',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: LocationColors.textSecondary),
           ),
           const SizedBox(height: 8),
           _meLine(pos),
@@ -420,6 +424,7 @@ class _LocationScreenState extends State<LocationScreen> {
     }
 
     return Card(
+        color: LocationColors.surface,
       margin: EdgeInsets.zero,
       child: Padding(padding: const EdgeInsets.all(16), child: content),
     );
@@ -432,14 +437,14 @@ class _LocationScreenState extends State<LocationScreen> {
             height: 20,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: AppColors.yellow,
+              color: LocationColors.yellow,
             ),
           ),
           SizedBox(width: 12),
           Expanded(
             child: Text(
               'Mencari lokasi Anda...',
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: LocationColors.textSecondary),
             ),
           ),
         ],
@@ -452,28 +457,31 @@ class _LocationScreenState extends State<LocationScreen> {
       children: [
         Text(
           _error?.message ?? 'Lokasi tidak tersedia.',
-          style: const TextStyle(color: AppColors.error),
+          style: const TextStyle(color: LocationColors.error),
         ),
         const SizedBox(height: 4),
         const Text(
           'Peta tetap bisa dipakai, tetapi jarak butuh lokasi Anda.',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+          style: TextStyle(color: LocationColors.textSecondary, fontSize: 12.5),
         ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
           children: [
             if (type == LocationFailure.serviceOff)
-              const FilledButton(
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: LocationColors.button, foregroundColor: LocationColors.onButton),
                 onPressed: Geolocator.openLocationSettings,
                 child: Text('Pengaturan lokasi'),
               ),
             if (type == LocationFailure.deniedForever)
-              const FilledButton(
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: LocationColors.button, foregroundColor: LocationColors.onButton),
                 onPressed: Geolocator.openAppSettings,
                 child: Text('Pengaturan aplikasi'),
               ),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(foregroundColor: LocationColors.outlineText, side: BorderSide(color: LocationColors.outlineBorder)),
               onPressed: _load,
               icon: const Icon(Icons.refresh_rounded),
               label: const Text('Coba lagi'),
@@ -488,7 +496,7 @@ class _LocationScreenState extends State<LocationScreen> {
     final taken = Formatters.dateTime(pos.timestamp.toUtc().toIso8601String());
     return Text(
       'Lokasi Anda ± ${pos.accuracy.round()} m · $taken',
-      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+      style: const TextStyle(color: LocationColors.textSecondary, fontSize: 12),
     );
   }
 
@@ -510,7 +518,7 @@ class _LocationScreenState extends State<LocationScreen> {
                 'Jarak dari lokasi Anda ke $name',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: const TextStyle(color: LocationColors.textSecondary),
               ),
             ),
             IconButton(
@@ -526,7 +534,7 @@ class _LocationScreenState extends State<LocationScreen> {
           style: const TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.w800,
-            color: AppColors.yellow,
+            color: LocationColors.yellow,
           ),
         ),
         const SizedBox(height: 2),
@@ -534,7 +542,7 @@ class _LocationScreenState extends State<LocationScreen> {
           'Jarak garis lurus · ${dest.latitude.toStringAsFixed(5)}, '
           '${dest.longitude.toStringAsFixed(5)}',
           style: const TextStyle(
-            color: AppColors.textSecondary,
+            color: LocationColors.textSecondary,
             fontSize: 12.5,
           ),
         ),

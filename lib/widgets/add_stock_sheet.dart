@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../core/constants/app_colors.dart';
+import '../core/constants/page_colors.dart';
 import '../models/product_model.dart';
 import '../services/api_client.dart';
 import '../services/product_service.dart';
@@ -29,7 +29,7 @@ Future<ProductModel?> showAddStockSheet(
   return showModalBottomSheet<ProductModel>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.surface,
+    backgroundColor: ProductDetailColors.surface,
     builder: (_) => _AddStockSheet(product: product, initialQty: initialQty),
   );
 }
@@ -141,7 +141,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
             const SizedBox(height: 4),
             Text(
               p.name,
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: const TextStyle(color: ProductDetailColors.textSecondary),
             ),
             const SizedBox(height: 16),
             Row(
@@ -159,7 +159,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
                     style: const TextStyle(
                       fontSize: 48,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.yellow,
+                      color: ProductDetailColors.yellow,
                     ),
                   ),
                 ),
@@ -209,7 +209,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       '$msg Gunakan tombol di layar.',
-                      style: const TextStyle(color: AppColors.error),
+                      style: const TextStyle(color: ProductDetailColors.error),
                     ),
                   );
                 },
@@ -220,7 +220,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: AppColors.error),
+                  style: const TextStyle(color: ProductDetailColors.error),
                 ),
               ),
             const SizedBox(height: 16),
@@ -232,7 +232,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppColors.black,
+                        color: ProductDetailColors.black,
                       ),
                     )
                   : const Icon(Icons.check_rounded),
@@ -252,6 +252,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
     final cw = _inverted ? 'mengurangi' : 'menambah';
     final ccw = _inverted ? 'menambah' : 'mengurangi';
     return Card(
+        color: ProductDetailColors.surface,
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
@@ -261,13 +262,13 @@ class _AddStockSheetState extends State<_AddStockSheet> {
             SwitchListTile(
               value: _sensorOn,
               onChanged: _busy ? null : _setSensorOn,
-              activeThumbColor: AppColors.yellow,
+              activeThumbColor: ProductDetailColors.yellow,
               title: const Text('Kontrol sensor'),
               subtitle: const Text(
                 'Putar HP seperti setir untuk mengubah jumlah. Goyang dua '
                 'kali untuk konfirmasi.',
                 style:
-                    TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                    TextStyle(color: ProductDetailColors.textSecondary, fontSize: 12.5),
               ),
             ),
             if (_sensorOn)
@@ -280,7 +281,7 @@ class _AddStockSheetState extends State<_AddStockSheet> {
                       'Searah jarum jam $cw, berlawanan $ccw (per langkah '
                       '$_step). Putar cepat, lalu kembalikan perlahan.',
                       style: const TextStyle(
-                        color: AppColors.textSecondary,
+                        color: ProductDetailColors.textSecondary,
                         fontSize: 12.5,
                       ),
                     ),
